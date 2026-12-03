@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRENDORA | Premium Fashion</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#111}
+header{background:#080808;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+header button{background:none;color:white;border:1px solid white;padding:10px 16px;cursor:pointer}
+.hero{background:#111;color:white;text-align:center;padding:85px 15px}
+.hero h1{font-size:clamp(38px,8vw,65px);letter-spacing:5px}
+.hero p{margin:15px 0 25px;color:#ccc}
+.btn{background:white;color:black;padding:13px 25px;border:0;font-weight:bold;cursor:pointer}
+h2{text-align:center;margin:45px 0 25px;letter-spacing:2px}
+.products{padding:0 6% 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{border:1px solid #eee;padding-bottom:18px;text-align:center}
+.product img{width:100%;height:230px;object-fit:cover;background:#eee}
+.product h3{margin:15px 0 8px}
+.product p{margin-bottom:12px}
+.product button{background:#111;color:white;border:0;padding:11px 20px;cursor:pointer}
+.product button:hover{background:#444}
+.cart{margin:20px auto;padding:25px;max-width:700px;border:1px solid #ddd}
+.cart h2{margin:5px 0 20px}
+.cart p{margin:12px 0}
+footer{background:#080808;color:white;text-align:center;padding:30px}
+@media(max-width:650px){.products{grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px}.product img{height:170px}.logo{font-size:21px}.hero{padding:65px 12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TRENDORA</div>
+<button onclick="document.getElementById('cart').scrollIntoView()">BAG (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+<h1>TRENDORA</h1>
+<p>STYLE THAT SPEAKS</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">EXPLORE COLLECTION</button>
+</section>
+
+<h2 id="shop">OUR COLLECTION</h2>
+<div class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
+<h3>Classic T-Shirt</h3><p>₹499</p>
+<button onclick="add('Classic T-Shirt',499)">ADD TO BAG</button>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600" alt="Shirt">
+<h3>Premium Shirt</h3><p>₹799</p>
+<button onclick="add('Premium Shirt',799)">ADD TO BAG</button>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" alt="Jeans">
+<h3>Classic Jeans</h3><p>₹999</p>
+<button onclick="add('Classic Jeans',999)">ADD TO BAG</button>
+</div>
+</div>
+
+<section class="cart" id="cart">
+<h2>YOUR SHOPPING BAG</h2>
+<div id="items">Your bag is empty.</div>
+<h3 id="total">Total: ₹0</h3>
+</section>
+
+<footer>
+<h2>TRENDORA</h2>
+<p>STYLE THAT SPEAKS</p>
+<p>© 2026 TRENDORA. All rights reserved.</p>
+</footer>
+
+<script>
+let bag=[];
+function add(name,price){
+bag.push({name,price});
+render();
+}
+function render(){
+document.getElementById('count').textContent=bag.length;
+document.getElementById('items').innerHTML=bag.length?
+bag.map((p,i)=>`<p>${p.name} - ₹${p.price} <button onclick="removeItem(${i})">Remove</button></p>`).join(''):
+'Your bag is empty.';
+document.getElementById('total').textContent='Total: ₹'+bag.reduce((s,p)=>s+p.price,0);
+}
+function removeItem(i){
+bag.splice(i,1);
+render();
+}
+</script>
+</body>
+</html>
